@@ -1,0 +1,51 @@
+# Datasets públicos que se añaden SOLO a train (notebook 02).
+# Antes de usarlos: abrid la página, comprobad la LICENCIA, el contenido y la versión,
+# y apuntadlo en DATASET.md. Los nombres de clase reales salen en el notebook 02
+# (lee el data.yaml del export): si alguno no está en `mapa`, se descarta y se avisa.
+#
+# mapa: clase del dataset público -> nuestra clase (movil, auriculares, papel; null = descartar).
+# Sin distinguir mayúsculas.
+
+fuentes:
+  - prefijo: pub1
+    nombre: Online Proctoring System
+    url: https://universe.roboflow.com/project-2morrow-software-limited/online-proctoring-system-x27ou
+    workspace: project-2morrow-software-limited
+    proyecto: online-proctoring-system-x27ou
+    version: 1                 # comprobar la última en la web
+    licencia: "COMPROBAR"
+    usar: false              # no usamos datasets públicos (decisión 14/12/2026)
+    max_imagenes: 1500         # para que no ahogue a los datos propios (null = todas)
+    mapa:
+      cell phone: movil
+      cellphone: movil
+      mobile phone: movil
+      mobile: movil
+      phone: movil
+      headphone: auriculares
+      headphones: auriculares
+      earphone: auriculares
+      earphones: auriculares
+      earbuds: auriculares
+      paper: papel
+      notes: papel
+      cheat sheet: papel
+      book: null
+      books: null
+      laptop: null
+      person: null
+
+  - prefijo: pub2
+    nombre: Mobile Phone Detection in School Environments
+    url: https://universe.roboflow.com/university-of-north-texas-towap/mobile-phone-detection-in-school-enviroments
+    workspace: university-of-north-texas-towap
+    proyecto: mobile-phone-detection-in-school-enviroments
+    version: 1
+    licencia: "COMPROBAR"
+    usar: false                # activar si sus imágenes se parecen a una webcam de examen
+    max_imagenes: 1000
+    mapa:
+      cell phone: movil
+      cellphone: movil
+      mobile phone: movil
+      phone: movil

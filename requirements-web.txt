@@ -1,0 +1,8 @@
+# Solo lo necesario para la web de supervisión (web/servidor.py).
+# Para entrenar y los notebooks: requirements.txt
+ultralytics>=8.3.0
+opencv-python>=4.9
+numpy>=1.26
+pyyaml>=6.0
+fastapi>=0.110
+uvicorn[standard]>=0.29

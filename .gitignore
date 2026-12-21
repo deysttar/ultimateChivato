@@ -1,0 +1,29 @@
+# Datos personales: NUNCA al repositorio (ver docs/consentimiento.pdf)
+data/raw_videos/
+data/frames/
+data/frames_*/
+data/roboflow_export/
+data/publicos/
+data/dataset/
+data/dataset_local/
+data/val_videos/
+data/test_videos/
+
+# Salidas y experimentos
+outputs/
+runs/
+mlruns/
+*.pt
+!weights/.gitkeep
+# Los modelos de weights/ SÍ se suben (5-6 MB cada uno) para arrancar la web sin entrenar
+!weights/*.pt
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Herramientas locales
+.claude/
+*.zip

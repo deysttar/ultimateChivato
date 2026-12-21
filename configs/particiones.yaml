@@ -1,0 +1,20 @@
+# Partición POR SESIÓN de grabación, nunca por fotograma.
+# Los fotogramas de un mismo vídeo son casi idénticos: si se repartieran entre
+# train y test, las métricas saldrían infladas (fuga de datos).
+#
+# Cada fotograma se llama  <sesion>_<...>.jpg   (p. ej. s01_000420.jpg)
+# Los datasets públicos (pub1_, pub2_...) van SIEMPRE a train (configs/publicos.yaml).
+
+# --- PROVISIONAL (solo hay s01 y s02) ---------------------------------------------
+# Sirve para entrenar un primer modelo y comprobar que todo funciona. s01 y s02 son la
+# misma aula y el mismo día: la validación saldrá optimista y NO hay test todavía.
+train: [s02, s03]   # s03 (14/12/2026, móvil y papel) entra cuando esté etiquetada en Roboflow
+val:   [s01]
+test:  []
+
+# --- DEFINITIVA (cuando haya grabaciones con otra persona, sitio o luz) ------------
+# train: [s01, s02, s03, s04, s05]
+# val:   [s06]
+# test:  [s07, s08]
+
+# Ficha de cada sesión (persona, lugar, luz, webcam...): data/sesiones.csv

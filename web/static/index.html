@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigía · Supervisión de exámenes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F7CFF'/%3E%3Cpath d='M6 16s4-7 10-7 10 7 10 7-4 7-10 7S6 16 6 16z' fill='none' stroke='white' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Vigía</div>
+        <div class="brand-sub">Supervisión de exámenes por webcam</div>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <label class="student">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <input id="alumno" type="text" placeholder="Nombre del alumno" autocomplete="off" maxlength="60">
+      </label>
+    </div>
+    <div class="topbar-right">
+      <div id="estado" class="status status-idle"><span class="dot"></span><span id="estado-texto">Sin iniciar</span></div>
+      <div class="clock" id="reloj">00:00:00</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ Columna izquierda: cámara ============ -->
+    <section class="col-main">
+      <div class="card video-card">
+        <div class="video-stage" id="escenario">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+
+          <div class="stage-empty" id="vacio">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>
+            </div>
+            <h2>Preparado para supervisar</h2>
+            <p>Escribe el nombre del alumno, elige la cámara y pulsa <strong>Iniciar supervisión</strong>. El navegador te pedirá permiso para usar la cámara.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary btn-lg" id="btn-iniciar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                Iniciar supervisión
+              </button>
+              <button class="btn btn-ghost" id="btn-video">Analizar un vídeo grabado</button>
+              <input type="file" id="archivo" accept="video/*" hidden>
+            </div>
+            <p class="empty-error" id="error" hidden></p>
+          </div>
+
+          <div class="stage-hud" id="hud" hidden>
+            <div class="hud-live"><span class="rec"></span><span id="hud-fuente">EN DIRECTO</span></div>
+            <div class="hud-fps" id="hud-fps">— fps</div>
+          </div>
+          <div class="stage-alert" id="alerta" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.2v.1" class="stroke-dark"/></svg>
+            <span id="alerta-texto"></span>
+          </div>
+        </div>
+
+        <div class="signals" id="senales"></div>
+
+        <div class="controls">
+          <div class="control control-model">
+            <label for="modelo">Modelo <span id="modelo-clases" class="muted"></span></label>
+            <select id="modelo"><option>Cargando…</option></select>
+          </div>
+          <div class="control">
+            <label for="camara">Cámara</label>
+            <select id="camara"><option value="">Cámara predeterminada</option></select>
+          </div>
+          <div class="control control-range">
+            <label for="sensibilidad">Sensibilidad <span id="sens-valor" class="muted">0.25</span></label>
+            <input type="range" id="sensibilidad" min="0.10" max="0.80" step="0.05" value="0.25">
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="pose" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Postura y habla</span>
+          </label>
+          <div class="controls-end">
+            <button class="btn btn-danger" id="btn-detener" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>
+              Finalizar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Capturas de incidencias</h3>
+            <p class="muted small">Fotograma exacto en el que se confirmó cada incidencia. Pulsa una captura para ampliarla.</p>
+          </div>
+          <div class="filters" id="filtros"></div>
+        </div>
+        <div class="captures" id="capturas">
+          <div class="captures-empty" id="capturas-vacio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span>Todavía no hay incidencias</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Columna derecha: riesgo y estadísticas ============ -->
+    <aside class="col-side">
+      <div class="card risk-card">
+        <div class="card-head">
+          <h3>Riesgo de copia</h3>
+          <span class="pill" id="riesgo-nivel">Bajo</span>
+        </div>
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+            <path class="gauge-bg" d="M20 105 A80 80 0 0 1 180 105"/>
+            <path class="gauge-fg" id="gauge-arco" d="M20 105 A80 80 0 0 1 180 105"/>
+          </svg>
+          <div class="gauge-value"><span id="riesgo-pct">0</span><small>%</small></div>
+        </div>
+        <p class="risk-note">Indicador orientativo para priorizar la revisión. <strong>No es una prueba</strong>: la decisión la toma el docente con las capturas.</p>
+
+        <div class="reasons-head">Motivos</div>
+        <ul class="reasons" id="motivos">
+          <li class="reasons-empty">Sin motivos de sospecha</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Estadísticas</h3></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Duración</span><span class="stat-value" id="st-duracion">00:00</span></div>
+          <div class="stat"><span class="stat-label">Incidencias</span><span class="stat-value" id="st-incidencias">0</span><span class="stat-sub" id="st-dudosas">0 dudosas</span></div>
+          <div class="stat"><span class="stat-label">Tiempo limpio</span><span class="stat-value" id="st-limpio">100%</span><span class="stat-sub">sin incidencias</span></div>
+          <div class="stat"><span class="stat-label">Rendimiento</span><span class="stat-value" id="st-fps">—</span><span class="stat-sub" id="st-lat">fps del modelo</span></div>
+        </div>
+        <div class="timeline-head"><span>Línea de tiempo</span><span class="muted small" id="tl-fin">00:00</span></div>
+        <div class="timeline" id="linea"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Ampliar captura -->
+  <div class="modal" id="visor" hidden>
+    <div class="modal-backdrop" data-cerrar></div>
+    <div class="modal-box modal-image">
+      <button class="icon-btn modal-close" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img id="visor-img" alt="">
+      <div class="modal-caption" id="visor-texto"></div>
+    </div>
+  </div>
+
+  <!-- Resumen al finalizar -->
+  <div class="modal" id="resumen" hidden>
+    <div class="modal-backdrop" data-cerrar></div>
+    <div class="modal-box modal-summary">
+      <button class="icon-btn modal-close" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="summary-head">
+        <div>
+          <p class="eyebrow">Supervisión finalizada</p>
+          <h2 id="res-alumno">Alumno sin nombre</h2>
+          <p class="muted" id="res-meta"></p>
+        </div>
+        <div class="summary-score" id="res-score"><span id="res-pct">0%</span><small id="res-nivel">riesgo bajo</small></div>
+      </div>
+      <ul class="reasons" id="res-motivos"></ul>
+      <div class="summary-actions">
+        <button class="btn btn-ghost" data-cerrar>Seguir revisando</button>
+        <button class="btn btn-primary" id="btn-informe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          Descargar informe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="avisos"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

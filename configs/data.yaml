@@ -1,0 +1,13 @@
+# Lo regenera el notebook 02 con la ruta absoluta de vuestra máquina.
+# data.yaml          -> train = sesiones propias + datasets públicos
+# data_propios.yaml  -> train = solo sesiones propias
+# val y test son SIEMPRE sesiones propias.
+path: data/dataset
+train: train_todo.txt
+val: val/images
+test: test/images
+
+names:
+  0: movil
+  1: auriculares
+  2: papel

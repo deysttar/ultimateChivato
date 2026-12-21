@@ -1,0 +1,10 @@
+sesion,persona,lugar,luz,webcam,fecha,duracion_s,consentimiento,notas
+s01,Ander,aula,fluorescente,portatil integrada,2026-12-09,860,,"1 fps: 328 fotogramas; 100 con otra persona al fondo (data/frames/revisar_otras_personas.csv)"
+s02,POR CONFIRMAR (2 personas: jersey marron al inicio y camiseta blanca),aula,fluorescente,portatil integrada,2026-12-09,2160,,"1 fps: 638 fotogramas; 282 con otra persona al fondo (data/frames/revisar_otras_personas.csv)"
+s03,Ander,casa,natural,portatil integrada,,,,
+s04,Ander,aula,fluorescente,portatil integrada,,,,
+s05,voluntario 1,biblioteca,natural,portatil integrada,,,,
+s06,voluntario 2,aula,fluorescente,webcam USB,,,,"val: persona nueva"
+s07,voluntario 3,casa,natural,portatil integrada,,,,"test: persona nueva"
+s08,Byron,biblioteca,contraluz,webcam USB,,,,"test: luz no vista en train"
+s03,Ander,aula,fluorescente,portatil integrada,2026-12-14,1106,,"Sesión de móvil y papel. 2 fps: 1298 fotogramas (data/frames_s03), pre-etiquetados con best.pt + COCO; papel a mano. Salen compañeros al fondo: revisar consentimiento"

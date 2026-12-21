@@ -1,0 +1,49 @@
+# Experimentos que se comparan en VALIDACIÓN (notebook 03).
+# El ganador se evalúa UNA sola vez en TEST (notebook 04).
+
+comun:
+  epochs: 60
+  patience: 15
+  batch: 16
+  seed: 42
+  imgsz: 640
+  project: runs/examen
+  # Aumentos de YOLO en cada época (sin crear archivos). Por defecto ya hace espejo
+  # (fliplr 0.5), escala, desplazamiento, mosaico y color; añadimos giro y perspectiva leves
+  # (webcam torcida, cabeza inclinada). Nada de imagen boca abajo: una webcam no lo ve así.
+  degrees: 10
+  perspective: 0.0005
+
+experimentos:
+  - nombre: referencia_coco       # sin entrenar: YOLO11n COCO; solo sabe "cell phone" -> movil
+    tipo: preentrenado
+    modelo: yolo11n.pt
+
+  - nombre: ft_propios            # hipótesis: con NUESTRA webcam aprende auriculares y papel y mejora el móvil
+    tipo: finetune
+    modelo: yolo11n.pt
+    data: configs/data_propios.yaml
+
+  - nombre: ft_propios_sinteticos # hipótesis: añadir sintéticos (objetos pegados + otras luces/webcams) mejora con condiciones nuevas
+    tipo: finetune
+    modelo: yolo11n.pt
+    data: configs/data_sinteticos.yaml
+
+  - nombre: ft_propios_s          # hipótesis: un modelo más grande detecta mejor lo pequeño (auriculares); ¿llega a 10 FPS en CPU?
+    tipo: finetune
+    modelo: yolo11s.pt
+    data: configs/data_propios.yaml
+
+  - nombre: ft_rtdetr_propios     # investigación breve: alternativa transformer (¿compensa en CPU?)
+    tipo: finetune
+    modelo: rtdetr-l.pt
+    data: configs/data_propios.yaml
+    epochs: 40
+    batch: 8
+    opcional: true                # se salta si ENTRENAR_OPCIONALES = False
+
+# Sin datasets públicos (configs/publicos.yaml -> usar: false). Si se activan, añadir:
+#  - nombre: ft_propios_publicos
+#    tipo: finetune
+#    modelo: yolo11n.pt
+#    data: configs/data.yaml

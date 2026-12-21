@@ -1,0 +1,33 @@
+# Parámetros de la lógica de incidencias (src/avisos.py, src/posturas.py, src/boca.py).
+# Se ajustan SOLO con los vídeos de validación (notebooks 03 y 05).
+
+conf_bajo: 0.25        # por debajo se ignora la detección
+conf_alto: 0.50        # >= alto cuenta para AVISO; entre bajo y alto cuenta para DUDOSO
+
+# Tiempo mínimo seguido para que algo cuente como incidencia (segundos)
+min_segundos:
+  movil: 1.5           # un móvil a la vista es motivo de aviso aunque sea breve
+  auriculares: 2.0
+  papel: 2.0
+  mirada: 4.0          # girar la cabeza un momento es normal
+  hablar: 3.0          # una palabra suelta, toser o suspirar no deben avisar
+  ausente: 5.0
+
+hueco_segundos: 0.6    # huecos más cortos que esto no cortan la racha (parpadeos del detector)
+clip_margen_s: 1.0     # segundos antes y después de cada aviso en los clips
+
+# --- Móvil ---
+movil_requiere_mano: false  # en examen cualquier móvil visible cuenta; true = solo en la mano o junto a la cara
+movil_dist_rel: 0.6         # "cerca" = menos de 0,6 × ancho de hombros de una muñeca o de la nariz
+
+# --- Postura ---
+persona_conf: 0.50     # confianza mínima para considerar que hay alguien delante
+mirada_umbral: 0.35    # |giro| normalizado a partir del cual la cabeza se considera girada
+
+# --- Hablar (movimiento de la boca, sin audio) ---
+habla_activa: true
+habla_umbral: 6.0      # actividad media de la boca (0-255) a partir de la cual "habla"
+habla_ventana_s: 1.0   # ventana para promediar la actividad
+
+# --- Directo ---
+fps_objetivo: 10       # FPS mínimos para que el aviso llegue a tiempo en la webcam
