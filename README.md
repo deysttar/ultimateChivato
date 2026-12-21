@@ -22,7 +22,7 @@ El sistema **no decide nada**: genera una lista de incidencias con su clip y el 
 Necesita Python 3.10–3.13 ([python.org](https://www.python.org/downloads/), marcar *Add to PATH*) y Git.
 
 ```powershell
-git clone <url-del-repo> examen-webcam
+git clone https://github.com/deysttar/ultimateChivato.git examen-webcam
 cd examen-webcam
 .\instalar.bat     # una vez: crea .venv e instala lo necesario (~5 min, baja PyTorch)
 .\iniciar.bat      # arranca y abre http://localhost:8600 (usar Chrome)
