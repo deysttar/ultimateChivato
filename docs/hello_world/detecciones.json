@@ -1,0 +1,372 @@
+[
+  {
+    "umbral": 0.25,
+    "imagen": "bus.jpg",
+    "clase": "bus",
+    "confianza": 0.9402,
+    "x1": 3.8,
+    "y1": 229.4,
+    "x2": 796.2,
+    "y2": 728.4
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8882,
+    "x1": 671.0,
+    "y1": 394.8,
+    "x2": 809.8,
+    "y2": 878.7
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8783,
+    "x1": 47.4,
+    "y1": 399.6,
+    "x2": 239.3,
+    "y2": 904.2
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8558,
+    "x1": 223.1,
+    "y1": 408.7,
+    "x2": 344.5,
+    "y2": 860.4
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.6219,
+    "x1": 0.0,
+    "y1": 556.1,
+    "x2": 68.9,
+    "y2": 872.4
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_claro.jpg",
+    "clase": "person",
+    "confianza": 0.9121,
+    "x1": 3.4,
+    "y1": 57.7,
+    "x2": 818.5,
+    "y2": 720.0
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_claro.jpg",
+    "clase": "chair",
+    "confianza": 0.8647,
+    "x1": 857.3,
+    "y1": 459.6,
+    "x2": 1152.4,
+    "y2": 713.0
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_claro.jpg",
+    "clase": "tv",
+    "confianza": 0.8152,
+    "x1": 748.2,
+    "y1": 290.7,
+    "x2": 992.6,
+    "y2": 431.6
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_claro.jpg",
+    "clase": "cell phone",
+    "confianza": 0.8136,
+    "x1": 480.2,
+    "y1": 565.8,
+    "x2": 660.5,
+    "y2": 682.1
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_claro.jpg",
+    "clase": "tv",
+    "confianza": 0.5486,
+    "x1": 34.0,
+    "y1": 295.8,
+    "x2": 270.8,
+    "y2": 411.8
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_tapado.jpg",
+    "clase": "person",
+    "confianza": 0.8949,
+    "x1": 0.0,
+    "y1": 38.2,
+    "x2": 830.0,
+    "y2": 714.1
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_tapado.jpg",
+    "clase": "chair",
+    "confianza": 0.8814,
+    "x1": 856.9,
+    "y1": 459.5,
+    "x2": 1152.5,
+    "y2": 713.3
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_tapado.jpg",
+    "clase": "tv",
+    "confianza": 0.7843,
+    "x1": 746.8,
+    "y1": 290.2,
+    "x2": 992.8,
+    "y2": 432.1
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_tapado.jpg",
+    "clase": "tv",
+    "confianza": 0.4336,
+    "x1": 38.7,
+    "y1": 296.4,
+    "x2": 271.7,
+    "y2": 376.0
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "movil_tapado.jpg",
+    "clase": "cell phone",
+    "confianza": 0.3885,
+    "x1": 515.8,
+    "y1": 417.8,
+    "x2": 668.9,
+    "y2": 518.9
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "chair",
+    "confianza": 0.8573,
+    "x1": 859.6,
+    "y1": 459.5,
+    "x2": 1153.4,
+    "y2": 714.3
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.8027,
+    "x1": 748.8,
+    "y1": 289.8,
+    "x2": 993.5,
+    "y2": 431.9
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.7669,
+    "x1": 347.1,
+    "y1": 295.8,
+    "x2": 591.2,
+    "y2": 440.4
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.3586,
+    "x1": 34.3,
+    "y1": 295.6,
+    "x2": 270.5,
+    "y2": 444.4
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.2939,
+    "x1": 0.1,
+    "y1": 334.9,
+    "x2": 29.1,
+    "y2": 423.8
+  },
+  {
+    "umbral": 0.25,
+    "imagen": "sin_movil.jpg",
+    "clase": "laptop",
+    "confianza": 0.2516,
+    "x1": 791.4,
+    "y1": 465.4,
+    "x2": 905.1,
+    "y2": 564.3
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "bus.jpg",
+    "clase": "bus",
+    "confianza": 0.9402,
+    "x1": 3.8,
+    "y1": 229.4,
+    "x2": 796.2,
+    "y2": 728.4
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8882,
+    "x1": 671.0,
+    "y1": 394.8,
+    "x2": 809.8,
+    "y2": 878.7
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8783,
+    "x1": 47.4,
+    "y1": 399.6,
+    "x2": 239.3,
+    "y2": 904.2
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.8558,
+    "x1": 223.1,
+    "y1": 408.7,
+    "x2": 344.5,
+    "y2": 860.4
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "bus.jpg",
+    "clase": "person",
+    "confianza": 0.6219,
+    "x1": 0.0,
+    "y1": 556.1,
+    "x2": 68.9,
+    "y2": 872.4
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_claro.jpg",
+    "clase": "person",
+    "confianza": 0.9121,
+    "x1": 3.4,
+    "y1": 57.7,
+    "x2": 818.5,
+    "y2": 720.0
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_claro.jpg",
+    "clase": "chair",
+    "confianza": 0.8647,
+    "x1": 857.3,
+    "y1": 459.6,
+    "x2": 1152.4,
+    "y2": 713.0
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_claro.jpg",
+    "clase": "tv",
+    "confianza": 0.8152,
+    "x1": 748.2,
+    "y1": 290.7,
+    "x2": 992.6,
+    "y2": 431.6
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_claro.jpg",
+    "clase": "cell phone",
+    "confianza": 0.8136,
+    "x1": 480.2,
+    "y1": 565.8,
+    "x2": 660.5,
+    "y2": 682.1
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_claro.jpg",
+    "clase": "tv",
+    "confianza": 0.5486,
+    "x1": 34.0,
+    "y1": 295.8,
+    "x2": 270.8,
+    "y2": 411.8
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_tapado.jpg",
+    "clase": "person",
+    "confianza": 0.8949,
+    "x1": 0.0,
+    "y1": 38.2,
+    "x2": 830.0,
+    "y2": 714.1
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_tapado.jpg",
+    "clase": "chair",
+    "confianza": 0.8814,
+    "x1": 856.9,
+    "y1": 459.5,
+    "x2": 1152.5,
+    "y2": 713.3
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "movil_tapado.jpg",
+    "clase": "tv",
+    "confianza": 0.7843,
+    "x1": 746.8,
+    "y1": 290.2,
+    "x2": 992.8,
+    "y2": 432.1
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "sin_movil.jpg",
+    "clase": "chair",
+    "confianza": 0.8573,
+    "x1": 859.6,
+    "y1": 459.5,
+    "x2": 1153.4,
+    "y2": 714.3
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.8027,
+    "x1": 748.8,
+    "y1": 289.8,
+    "x2": 993.5,
+    "y2": 431.9
+  },
+  {
+    "umbral": 0.5,
+    "imagen": "sin_movil.jpg",
+    "clase": "tv",
+    "confianza": 0.7669,
+    "x1": 347.1,
+    "y1": 295.8,
+    "x2": 591.2,
+    "y2": 440.4
+  }
+]

@@ -1,0 +1,9 @@
+umbral,imagen,procedencia,escena,cajas,moviles
+0.25,bus.jpg,Imagen de ejemplo incluida en Ultralytics,"sencilla, sin relación con el proyecto",5,0
+0.25,movil_claro.jpg,"Propia: sesión s03, fotograma 12435",sencilla,5,1
+0.25,movil_tapado.jpg,"Propia: sesión s03, fotograma 10320",difícil: móvil tapado por la mano,5,1
+0.25,sin_movil.jpg,"Propia: sesión s03, fotograma 33000",sin móvil,6,0
+0.5,bus.jpg,Imagen de ejemplo incluida en Ultralytics,"sencilla, sin relación con el proyecto",5,0
+0.5,movil_claro.jpg,"Propia: sesión s03, fotograma 12435",sencilla,5,1
+0.5,movil_tapado.jpg,"Propia: sesión s03, fotograma 10320",difícil: móvil tapado por la mano,3,0
+0.5,sin_movil.jpg,"Propia: sesión s03, fotograma 33000",sin móvil,3,0
