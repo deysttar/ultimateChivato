@@ -4,6 +4,8 @@ Ander · Byron — Sistemas de Aprendizaje Automático, Ud. 5 — CEBANC, curso 
 
 ## Resumen
 
+**Código, vídeo de ejemplo y fotogramas:** [github.com/deysttar/ultimateChivato](https://github.com/deysttar/ultimateChivato)
+
 La webcam del portátil graba un examen y el sistema señala momentos que el profesor debería revisar: un móvil, auriculares, un papel, la cabeza girada, alguien que habla o un puesto vacío. No decide si alguien ha copiado.
 
 Hemos ajustado YOLO11n con grabaciones propias y lo hemos combinado con YOLO11-pose, una medida del movimiento de la boca y una regla temporal. Todo funciona en directo en una web, «Vigía», en un portátil sin GPU.
