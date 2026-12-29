@@ -1,0 +1,29 @@
+{
+  "duracion_min": 1.89,
+  "incidencias": 9,
+  "minutos_con_incidencia": 1.02,
+  "pct_sin_incidencias": 46.0,
+  "por_tipo": {
+    "auriculares": {
+      "veces": 1,
+      "segundos": 28.0,
+      "primera_s": 40.0
+    },
+    "mirada": {
+      "veces": 3,
+      "segundos": 19.7,
+      "primera_s": 2.6
+    },
+    "movil": {
+      "veces": 1,
+      "segundos": 5.5,
+      "primera_s": 107.9
+    },
+    "papel": {
+      "veces": 4,
+      "segundos": 13.4,
+      "primera_s": 69.5
+    }
+  },
+  "dudosos": 1
+}

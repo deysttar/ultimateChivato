@@ -1,0 +1,15 @@
+{
+  "video": "ejemplo.mp4",
+  "pesos": "weights/ft_propios_sinteticos.pt",
+  "imgsz": 640,
+  "stride": 3,
+  "pose": true,
+  "sin_regla_temporal": false,
+  "duracion_video_s": 113.33,
+  "fotogramas": 1134,
+  "latencia_ms_media": 87.3,
+  "latencia_ms_p95": 95.4,
+  "fps_modelo": 11.5,
+  "fps_pipeline": 9.5,
+  "fps_objetivo": 10
+}

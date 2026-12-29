@@ -85,4 +85,4 @@ No se usan datasets públicos (decisión del 14/12/2026). Para dar variedad sin 
 
 ## 8. Privacidad y conservación
 
-Vídeos y fotogramas solo en el equipo, en Drive privado y en Roboflow privado. Nunca en el repositorio. Las personas de fondo eligen en el consentimiento: usar, difuminar o borrar sus fotogramas. Borrado de todo el 30/06/2027.
+Vídeos y fotogramas solo en el equipo, en Drive privado y en Roboflow privado. En el repositorio solo hay una muestra (`data/sample/`) en la que aparece únicamente Ander. Las personas de fondo eligen en el consentimiento: usar, difuminar o borrar sus fotogramas. Borrado de todo el 30/06/2027.

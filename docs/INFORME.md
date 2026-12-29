@@ -52,7 +52,7 @@ Al subir el umbral desaparecen cinco cajas: el móvil tapado, tres pantallas (`t
 - **Un fallo real:** en `movil_tapado`, con 0,50 el sistema **omite un móvil que está en la mano**. La causa probable es que los dedos tapan parte del aparato y la mano está movida. La consecuencia sería no señalar una incidencia real.
 - **Umbral elegido:** los dos, con usos distintos. Con 0,50 se avisa, porque un falso aviso perjudica a un alumno; entre 0,25 y 0,50 se marca como «dudoso» para no perder casos como este. Es la regla que usa el proyecto (apartado 7).
 
-Las imágenes con cajas, el CSV y el JSON se obtienen con `docs/hello_world/hello_world.py`, que repite los pasos del cuaderno `notebooks/00_hello_world.ipynb`. Las fotos completas no se suben al repositorio público porque aparece una persona. En dos ejecuciones, cada imagen tardó unos 60 ms en CPU y las detecciones fueron idénticas.
+Las imágenes con cajas, el CSV y el JSON se obtienen con `docs/hello_world/hello_world.py`, que repite los pasos del cuaderno `notebooks/00_hello_world.ipynb`. Las fotos están en esa misma carpeta: tres son de Ander y otra es un ejemplo de Ultralytics. En dos ejecuciones, cada imagen tardó unos 60 ms en CPU y las detecciones fueron idénticas.
 
 Usamos imágenes propias y una de ejemplo de Ultralytics, no el lote común de clase.
 
@@ -355,7 +355,7 @@ En julio de 2026 se publicó el Reglamento (UE) 2026/1744, que [aplaza al 2 de d
 | Registro de avisos | Sí en webcam y vídeo; en la web, solo si se descarga el informe |
 | Difuminado de caras | Parcial: no en la web |
 | Ignorar a las personas de fondo | Parcial: sí en pose y boca, no en objetos |
-| Vídeos y fotogramas fuera del repositorio público | Sí |
+| Imágenes de compañeros fuera del repositorio público | Sí; solo se publica una muestra en la que aparece Ander |
 | Consentimientos firmados | No |
 | Evaluación de sesgos | No |
 | Gestión de riesgos, documentación completa, evaluación de conformidad, registro e información a los alumnos | No; harían falta antes de un uso real |
@@ -367,6 +367,7 @@ Las imágenes son datos personales. Hay una plantilla de consentimiento para qui
 - **No tenemos los consentimientos firmados:** la impresora no funcionaba y no llegamos a imprimir la plantilla. Como alternativa, el 28/12/2026 retiramos de la carpeta de trabajo **128 de los 2264 fotogramas**: 97 en los que se veía la cara de un compañero y 31 en los que se veía en parte y se le podría reconocer.
 - **Qué queda:** en otros 101 solo asoma una franja de la cabeza o una nuca, y en muchos más, una manga o la espalda. Los hemos conservado. Es una revisión con detector y a ojo, y puede haber algún error.
 - **Los modelos y resultados de este informe son anteriores a esa retirada:** se entrenaron y validaron con datos que incluían esos fotogramas. Hemos preparado los datos sin ellos, y sin las 50 imágenes sintéticas creadas a partir de ellos, pero no hemos vuelto a entrenar. Las copias originales, incluida la de Roboflow, aún están por borrar.
+- **Qué se publica:** el repositorio incluye en `data/sample/` un vídeo de ejemplo de 113 segundos y 357 fotogramas etiquetados en los que solo aparece Ander. Las grabaciones completas y el resto de fotogramas no se publican, porque salen compañeros que no han firmado.
 - La plantilla cubre solo a las personas de fondo. Falta un documento para quien se graba como examinado, si no es uno de los autores.
 
 ## 12. Limitaciones
@@ -406,6 +407,7 @@ Por orden de importancia:
 - **Métricas:** `src/metricas.py` y la validación de Ultralytics (8.4.183), ejecutadas en local sobre s01 el 28/12/2026.
 - **Entrenamientos:** configuración y curvas guardadas dentro de los `.pt`, y registros de Colab (`03_entrenamiento_validacion.ipynb` ejecutado y `results.csv` en Drive).
 - **Regla temporal:** `src/avisos.py` y `configs/avisos.yaml` sobre el vídeo completo de s01.
+- **Ejemplo ejecutable:** `data/sample/` contiene el vídeo, el comando y la salida que debe dar. Usa trozos de s01 y s02, así que enseña el funcionamiento y no mide el modelo.
 - **FPS con webcam:** `outputs/sesion_*/rendimiento.json`. El dato de la web procede de una prueba anterior que no dejó registro.
 
 ## Anexo B. Correspondencia con la rúbrica
